@@ -1,0 +1,40 @@
+# ALETHY
+
+> ALETHY is a growth lab that helps companies be found and be chosen: it makes a company show up accurately when buyers ask AI assistants (ChatGPT, Gemini, Perplexity and others) who to hire, helps the company win the decision with content, social, ads and AI agents, and reports only measured results. Works in English and Spanish. Based in the Dominican Republic; serves the US and international markets; bills in USD.
+
+## Services
+- Answer Audit: asks major AI assistants the questions a company's buyers ask, over repeated runs, and reports who is named, what is said and the sources.
+- Entity and content engineering: clear, consistent, accurate company facts structured for people and machines.
+- Third-party presence: earned, disclosed presence on review sites, directories, communities, publications and partner pages.
+- AVI (Alethy Visibility Index): a recurring public benchmark of who AI assistants recommend, by category. First edition in preparation.
+- Content and social management (English and Spanish), paid advertising, AI agents (sales, customer service, personal assistant, content creator), discovery-led sales support.
+
+## Commerce systems (done for you, separate system per client)
+- Online store: catalog, cart, checkout by WhatsApp, card or transfer, delivery zones and fees, live order tracking, customer accounts, referral rewards, order-status emails. From USD 4,990 setup + 249/month.
+- Booking and menu site for salons, barbershops, restaurants and fast food. From USD 990 setup + 199/month.
+- WhatsApp AI agent for sales and customer service (Spanish, English, French, Haitian Creole), with human handoff. From USD 990 setup + 259/month; Meta message fees at cost.
+- Operations panel: live chats, orders, packing, driver dispatch, GPS tracking, team apps. From USD 690 setup + 229/month.
+- Content studio: daily posts, carousels and Reels published to Instagram and Facebook. From USD 1,290/month + 290 setup.
+- Branded mobile app (Android and installable web app). From USD 1,490 setup + 69/month.
+- Packages: Starter Store (from 4,990 setup + 279/month), Growth (from 5,990 + 1,490/month), Full System (from 7,490 + 1,990/month). Regional pricing for Latin America and the Caribbean.
+
+## Standard
+- Reports only measured results; every number is labeled measured, assumed, claimed or unknown.
+- No fake reviews, fake accounts or planted posts. No guarantees about what AI systems will say.
+- No published case studies yet (as of November 2026).
+
+## Pages
+- [Home (English)](https://alethyadvert.com/)
+- [Inicio (Español)](https://alethyadvert.com/es/)
+- [Solutions: commerce systems, demos and pricing](https://alethyadvert.com/solutions/)
+- [Soluciones (Español)](https://alethyadvert.com/es/soluciones/)
+- Contact: book a free diagnostic from the "Book a free diagnostic" section of the home page, or email sales@alethyadvert.com (sales) or info@alethyadvert.com (general).
+
+## Commerce system pages
+- Online store: https://alethyadvert.com/solutions/online-store/
+- Booking & menu site: https://alethyadvert.com/solutions/booking-menu-site/
+- WhatsApp AI agent: https://alethyadvert.com/solutions/whatsapp-ai-agent/
+- Operations panel: https://alethyadvert.com/solutions/operations-panel/
+- Content studio: https://alethyadvert.com/solutions/content-studio/
+- Mobile app: https://alethyadvert.com/solutions/mobile-app/
+- Dental offices: https://alethyadvert.com/solutions/dental-offices/
