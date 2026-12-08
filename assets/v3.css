@@ -147,6 +147,9 @@ button.d-li.on{border-color:var(--d-b)}
 .c-opts button{font:600 12.5px system-ui,sans-serif;color:#53BDEB;background:#202C33;border:1px solid #2F3B43;border-radius:18px;padding:8px 14px;cursor:pointer;transition:background .15s,transform .1s}
 .c-opts button:hover{background:#2A3942}.c-opts button:active{transform:scale(.97)}
 .c-opts button.on{background:#005C4B;color:#fff;border-color:#25D366}
+.c-opts button[data-chk]::before{content:'';display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;border:1.5px solid #53BDEB;border-radius:3px}
+.c-opts button[data-chk].on::before{content:'✓';background:#25D366;border-color:#25D366;color:#073B2F;font:900 10px/10px system-ui,sans-serif;text-align:center}
+.c-hint{flex-basis:100%;text-align:center;font-size:11px;color:#8696A0;margin-bottom:2px}
 .c-note{font-size:11px;color:#8696A0;background:#182229;border-radius:8px;padding:5px 10px;text-align:center}
 .c-end{font-size:10.5px;color:#8696A0;text-align:center;padding:6px 0 2px}
 .c-bar{display:flex;align-items:center;gap:8px;padding:8px 10px 14px;background:#0B141A;flex:none}

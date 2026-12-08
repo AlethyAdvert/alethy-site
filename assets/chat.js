@@ -124,10 +124,10 @@
         else if (s.k === 'pick') {
           await wait(450); if (my !== run) return;
           var choice = await new Promise(function (resolve) {
-            var row = add('<div class="c-opts">' + s.opts.map(function (o, j) { return '<button type="button" data-j="' + j + '">' + esc(o) + '</button>'; }).join('') + '</div>', 'c-c');
+            var row = add('<div class="c-opts">' + (s.multi ? '<span class="c-hint">' + t('Tick as many as you like, then tap “That’s all”', 'Marca los que quieras y toca «Eso es todo»') + '</span>' : '') + s.opts.map(function (o, j) { return '<button type="button" data-j="' + j + '"' + (s.multi && j < s.opts.length - 1 ? ' data-chk aria-pressed="false"' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>', 'c-c');
             row.addEventListener('click', function (e) {
               var b = e.target.closest('button[data-j]'); if (!b) return; var j = +b.dataset.j;
-              if (s.multi && j < s.opts.length - 1) { b.classList.toggle('on'); return; }
+              if (s.multi && j < s.opts.length - 1) { b.setAttribute('aria-pressed', b.classList.toggle('on') ? 'true' : 'false'); return; }
               if (s.multi) {
                 var sel = [].map.call(row.querySelectorAll('button.on'), function (x) { return +x.dataset.j; });
                 row.remove(); resolve({ multi: sel, label: sel.length ? sel.map(function (x) { return s.opts[x]; }).join(' + ') : s.opts[j] }); return;

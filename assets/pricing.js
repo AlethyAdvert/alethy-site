@@ -44,14 +44,23 @@
   if (bar) {
     var book = document.getElementById('book');
     var bookVisible = false;
+    var phonesSeen = 0; // demos (.phone) a la vista: la barra se esconde para no tapar los botones de respuesta del chat
     function sync() {
-      var show = window.scrollY > 520 && !bookVisible;
+      var show = window.scrollY > 520 && !bookVisible && phonesSeen === 0;
       if (show) { bar.hidden = false; requestAnimationFrame(function () { bar.classList.add('show'); }); }
       else { bar.classList.remove('show'); }
     }
     bar.addEventListener('transitionend', function () { if (!bar.classList.contains('show')) bar.hidden = true; });
     if (book && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { bookVisible = e[0].isIntersecting; sync(); }, { threshold: 0.1 }).observe(book);
+    }
+    if ('IntersectionObserver' in window) {
+      var seen = new Set();
+      var pio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+        phonesSeen = seen.size; sync();
+      }, { threshold: 0.2 });
+      document.querySelectorAll('.phone').forEach(function (ph) { pio.observe(ph); });
     }
     window.addEventListener('scroll', sync, { passive: true });
     sync();
