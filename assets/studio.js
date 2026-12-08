@@ -115,7 +115,7 @@
       if (e.target.closest('[data-play]')) { S.play = !S.play; render(); return; }
       if ((el = e.target.closest('[data-it]'))) {
         var d = +el.dataset.it, a = el.dataset.a;
-        S.items.forEach(function (x) { if (x.d === d) { if (a === 'edit') { S.step = 3; S.scene = 0; } else x.s = (x.s === a ? 'draft' : a); } });
+        S.items.forEach(function (x) { if (x.d === d) { if (a === 'edit') { S.step = 3; S.scene = 0; } else x.s = (a === 'ok' ? 'ok' : (x.s === a ? 'draft' : a)); /* Aprobar nunca deshace la aprobación; Pausar sí alterna (pausa ↔ borrador) */ } });
         render(); return;
       }
       if ((el = e.target.closest('[data-nav]'))) {

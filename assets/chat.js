@@ -33,10 +33,14 @@
         { k: 'b', text: t('Got it. And what would you like to see change first?', 'Entendido. ¿Y qué te gustaría cambiar primero?') },
         { k: 'pick', id: 'goal', opts: [t('More glow', 'Más luminosidad'), t('Sun protection', 'Protección solar')] },
         { k: 'b', text: t('Based on what you told me, I\'d start with these two:', 'Según lo que me contaste, empezaría con estos dos:') },
-        { k: 'card', e: '🧴', n: t('Vitamin C serum', 'Sérum vitamina C'), d: t('Morning · for glow', 'Mañana · para luminosidad'), p: '$28' },
-        { k: 'card', e: '☀️', n: 'SPF 50', d: t('Every day · last step', 'Cada día · último paso'), p: '$22' },
+        /* La recomendación depende de lo que la persona eligió en «goal» (0 = luminosidad, 1 = protección solar). `when` omite el paso si no coincide. */
+        { k: 'card', when: { id: 'goal', v: 0 }, e: '🧴', n: t('Vitamin C serum', 'Sérum vitamina C'), d: t('Morning · for glow', 'Mañana · para luminosidad'), p: '$28' },
+        { k: 'card', when: { id: 'goal', v: 0 }, e: '☀️', n: 'SPF 50', d: t('Every day · last step', 'Cada día · último paso'), p: '$22' },
+        { k: 'card', when: { id: 'goal', v: 1 }, e: '☀️', n: 'SPF 50', d: t('Every morning · your main step', 'Cada mañana · tu paso principal'), p: '$22' },
+        { k: 'card', when: { id: 'goal', v: 1 }, e: '🧴', n: t('Vitamin C serum', 'Sérum vitamina C'), d: t('Morning · goes under your SPF', 'Mañana · va debajo de tu protector'), p: '$28' },
         { k: 'b', text: t('Shall I add both to your order, or only one?', '¿Los agrego los dos a tu pedido, o solo uno?') },
-        { k: 'pick', id: 'add', opts: [t('Both', 'Los dos'), t('Only the serum', 'Solo el sérum')] },
+        { k: 'pick', id: 'add', when: { id: 'goal', v: 0 }, opts: [t('Both', 'Los dos'), t('Only the serum', 'Solo el sérum')] },
+        { k: 'pick', id: 'add', when: { id: 'goal', v: 1 }, opts: [t('Both', 'Los dos'), t('Only the SPF', 'Solo el protector')] },
         { k: 'b', text: t('Added 💕 I\'ll send you the summary to confirm.', 'Agregado 💕 Te envío el resumen para confirmar.') }
       ]
     },
@@ -106,6 +110,7 @@
       for (var i = 0; i < sc.steps.length; i++) {
         if (my !== run) return;
         var s = sc.steps[i];
+        if (s.when && picks[s.when.id] !== s.when.v) continue;
         if (s.k === 'u') { await wait(700); if (my !== run) return; add('<div class="c-b c-out-b">' + esc(s.text) + stamp(true) + '</div>', 'c-r'); }
         else if (s.k === 'voice') { await wait(600); if (my !== run) return; add('<div class="c-b c-out-b c-voice"><span class="c-play">▶</span>' + WAVE + '<small>0:0' + s.s + '</small>' + '<div class="c-tr">' + t('Transcribed: ', 'Transcrito: ') + '“' + esc(s.text) + '”</div>' + stamp(true) + '</div>', 'c-r'); }
         else if (s.k === 'b' || s.k === 'h') {
