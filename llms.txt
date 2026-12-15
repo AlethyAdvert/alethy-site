@@ -38,3 +38,6 @@
 - Content studio: https://alethyadvert.com/solutions/content-studio/
 - Mobile app: https://alethyadvert.com/solutions/mobile-app/
 - Dental offices: https://alethyadvert.com/solutions/dental-offices/
+
+## Aria (life and work assistant, free on Android and the web)
+- Aria: https://alethyadvert.com/aria/

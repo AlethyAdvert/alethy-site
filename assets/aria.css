@@ -1,0 +1,20 @@
+/* ALETHY · página de Aria (15/12/2026): tarjetas de funciones, planes Gratis / Premium y franja de la portada. */
+.aria-hero h1{font-size:clamp(40px,7vw,92px)}
+.aria-hero .note{margin-top:20px;font-size:14px;color:var(--muted)}
+.aria-hero .note a{color:var(--text)}
+.afeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.afeat .it{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.afeat h3{font-size:18px}.afeat p{color:var(--muted);font-size:15px;margin-top:8px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px;max-width:900px}
+.plan{position:relative;border-radius:24px;padding:30px;border:1px solid var(--line);background:var(--ink2);display:flex;flex-direction:column;gap:14px}
+.plan.free{background:linear-gradient(var(--ink2),var(--ink2)) padding-box,var(--grad) border-box;border:1.5px solid transparent}
+.plan .tag{align-self:flex-start;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.plan.free .tag{color:#fff;background:var(--grad);border-color:transparent}
+.plan h3{font-size:26px}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;color:var(--muted)}
+.plan li svg{width:20px;height:20px;color:var(--violet);margin-top:1px}
+.plan p{color:var(--muted);font-size:15.5px}
+.plan .btn{margin-top:auto;justify-content:center}
+@media (max-width:900px){.afeat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.afeat,.plans{grid-template-columns:1fr}}
