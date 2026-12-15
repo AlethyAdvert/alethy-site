@@ -1,0 +1,57 @@
+/* ALETHY · menú de navegación mínimo (15/12/2026). Una sola cabecera para todas las páginas: marca, tres enlaces, idioma,
+   un botón y el botón «Menú», que abre el índice completo. Carga después de site.css / solutions.css / v3.css. */
+
+.top{background:rgba(8,7,12,.82)}
+.top .wrap{height:64px}
+.top .nav{gap:22px;font-size:14.5px}
+.top .nav a.nl{white-space:nowrap}
+.top .nav .lang{padding:3px 10px}
+.top .nav .nav-cta{padding:9px 16px;font-size:13.5px}
+
+/* botón Menú: dos rayas, sin texto en pantallas chicas */
+.menu-btn{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:13.5px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.menu-btn:hover{border-color:var(--muted)}
+.menu-btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.menu-btn .bars{position:relative;width:16px;height:10px;display:block}
+.menu-btn .bars::before,.menu-btn .bars::after{content:"";position:absolute;left:0;right:0;height:1.5px;border-radius:2px;background:currentColor;transition:transform .25s,top .25s}
+.menu-btn .bars::before{top:1px}
+.menu-btn .bars::after{top:7px}
+.menu-btn[aria-expanded="true"] .bars::before{top:4px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars::after{top:4px;transform:rotate(-45deg)}
+
+/* panel del menú: cae debajo de la cabecera */
+.sitemenu{position:absolute;left:0;right:0;top:100%;background:rgba(8,7,12,.98);border-bottom:1px solid var(--line);max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.sitemenu[hidden]{display:none}
+.sitemenu .wrap{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,80px);padding-top:28px;padding-bottom:34px;height:auto}
+.sitemenu .mh{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;font-weight:700}
+.sitemenu ul{list-style:none;margin:0;padding:0}
+.sitemenu li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font-size:17px;font-weight:600;transition:color .2s,padding-left .2s}
+.sitemenu li a::after{content:"→";color:var(--dim);transition:color .2s,transform .2s}
+.sitemenu li a:hover{color:#fff;padding-left:6px}
+.sitemenu li a:hover::after{color:var(--violet);transform:translateX(3px)}
+.sitemenu li a[aria-current="true"]{color:var(--violet)}
+.sitemenu .mcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sitemenu .mcta .btn{flex:1 1 180px;justify-content:center}
+
+@media (max-width:1100px){.top .nav a.nl{display:none}}
+@media (max-width:760px){
+  .sitemenu .wrap{grid-template-columns:1fr;gap:26px}
+  .menu-btn span.t{display:none}
+  .menu-btn{width:42px;padding:0;justify-content:center}
+}
+@media (max-width:520px){
+  .top .nav .nav-cta{display:none}
+  .top .nav{gap:10px}
+  .brand{font-size:18px;letter-spacing:.1em}
+}
+
+/* la barra de soluciones queda pegada bajo la cabecera nueva (65 px) */
+.solnav{top:65px}
+
+/* un poco más mínimo: menos aire entre secciones y líneas más suaves (la página medía ~9 600 px) */
+.sec{padding:clamp(56px,7.5vw,96px) 0}
+.book{padding:clamp(64px,9vw,112px) 0}
+.sec,.book,footer{border-top-color:rgba(38,32,54,.55)}
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(52px,7vw,84px)}
+.photo-note{opacity:.7}
+@media (prefers-reduced-motion:reduce){.menu-btn .bars::before,.menu-btn .bars::after,.sitemenu li a{transition:none}}
